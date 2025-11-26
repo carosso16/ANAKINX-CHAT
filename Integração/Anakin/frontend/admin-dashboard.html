@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANAKINX — Dashboard Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossor igin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "Inter", "system-ui", "sans-serif"],
+            },
+            colors: {
+              "sith-bg": "#050509",
+              "sith-panel": "#0b0b12",
+              "sith-border": "#2c0f13",
+              "sith-red": "#ff1744",
+              "sith-red-soft": "#ff4569",
+              "sith-red-dark": "#b00020",
+            },
+            boxShadow: { "sith-glow": "0 0 25px rgba(255, 23, 68, 0.65)" },
+            keyframes: {
+              "sith-pulse": {
+                "0%, 100%": { boxShadow: "0 0 0 rgba(255, 23, 68, 0)" },
+                "50%": { boxShadow: "0 0 25px rgba(255, 23, 68, 0.8)" },
+              },
+              "sith-fade-in": {
+                "0%": { opacity: 0, transform: "translateY(10px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+              },
+            },
+            animation: {
+              "sith-pulse": "sith-pulse 2.2s infinite",
+              "sith-fade-in": "sith-fade-in 0.45s ease-out",
+            },
+            backgroundImage: {
+              "sith-space":
+                "radial-gradient(circle at top, rgba(248,250,252,0.12), transparent 55%), radial-gradient(circle at bottom, rgba(248,250,252,0.08), transparent 55%)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    data-page="admin-dashboard"
+    class="min-h-screen bg-sith-bg bg-sith-space text-slate-50 font-sans"
+  >
+    <header
+      class="border-b border-sith-border/80 bg-black/80 sticky top-0 z-20"
+    >
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8"
+      >
+        <div class="flex items-center gap-4">
+          <span
+            class="text-lg font-semibold tracking-wider uppercase text-sith-red"
+            >ANAKINX</span
+          ><span class="text-xs text-slate-500 hidden sm:block"
+            >Painel de Administração</span
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <span
+            id="user-email-display"
+            class="text-xs text-slate-400 hidden"
+          ></span
+          ><a
+            href="#"
+            id="logout-btn"
+            class="text-xs text-slate-400 hover:text-sith-red-soft transition"
+            >Sair</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <h1 class="text-2xl font-bold mb-6 text-slate-100">
+        Visão Geral do Império
+      </h1>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <section
+          class="lg:col-span-2 rounded-2xl border border-sith-border/80 bg-sith-panel/90 p-5 shadow-2xl shadow-sith-red-dark/10"
+        >
+          <h2
+            class="text-lg font-semibold mb-4 border-b border-sith-border pb-2 text-sith-red-soft"
+          >
+            Chamados Ativos
+          </h2>
+          <div class="mb-4 flex flex-col sm:flex-row gap-4 text-xs">
+            <div class="flex items-center gap-2">
+              <label for="filter-status" class="text-slate-400"
+                >Filtrar por Status:</label
+              ><select
+                id="filter-status"
+                class="rounded-lg border border-sith-border bg-black/40 px-2 py-1 text-slate-200 outline-none hover:border-sith-red-soft transition"
+              >
+                <option value="all">Todos</option>
+                <option value="Aberto">Aberto</option>
+                <option value="Fechado">Fechado</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="filter-priority" class="text-slate-400"
+                >Filtrar por Prioridade:</label
+              ><select
+                id="filter-priority"
+                class="rounded-lg border border-sith-border bg-black/40 px-2 py-1 text-slate-200 outline-none hover:border-sith-red-soft transition"
+              >
+                <option value="all">Todas</option>
+                <option value="Alta" class="text-sith-red-soft bg-sith-panel">
+                  Alta
+                </option>
+                <option value="Media" class="text-yellow-400 bg-sith-panel">
+                  Média
+                </option>
+                <option value="Baixa" class="text-green-400 bg-sith-panel">
+                  Baixa
+                </option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-sith-border/70">
+            <table class="min-w-full text-xs text-left">
+              <thead
+                class="bg-black/40 text-slate-400 uppercase tracking-wider"
+              >
+                <tr>
+                  <th class="py-2 px-3 w-16">ID</th>
+                  <th class="py-2 px-3">Título/Descrição</th>
+                  <th class="py-2 px-3 w-28">Solicitante</th>
+                  <th class="py-2 px-3 w-28">Status</th>
+                  <th class="py-2 px-3 w-28">Prioridade</th>
+                  <th class="py-2 px-3 w-28">Criado em</th>
+                </tr>
+              </thead>
+              <tbody
+                id="tickets-table-body"
+                class="divide-y divide-sith-border/50 text-slate-200"
+              >
+                <tr>
+                  <td colspan="6" class="text-center py-4 text-slate-400">
+                    Carregando dados...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section
+          class="rounded-2xl border border-sith-border/80 bg-sith-panel/90 p-5 shadow-2xl shadow-sith-red-dark/10"
+        >
+          <h2
+            class="text-lg font-semibold mb-4 border-b border-sith-border pb-2 text-sith-red-soft"
+          >
+            Gerenciar Agentes
+          </h2>
+          <form
+            id="new-user-form"
+            class="space-y-3 pb-4 border-b border-sith-border/70 mb-4 text-xs"
+          >
+            <h3 class="text-sm font-medium text-slate-300">
+              Adicionar Novo Agente
+            </h3>
+            <input
+              id="new-user-name"
+              type="text"
+              class="w-full rounded-lg border border-sith-border bg-black/40 px-3 py-2 text-xs text-slate-100 outline-none placeholder:text-slate-500"
+              placeholder="Nome Completo"
+              required
+            />
+            <input
+              id="new-user-email"
+              type="email"
+              class="w-full rounded-lg border border-sith-border bg-black/40 px-3 py-2 text-xs text-slate-100 outline-none placeholder:text-slate-500"
+              placeholder="usuario@dominio.com"
+              required
+            />
+            <input
+              id="new-user-password"
+              type="password"
+              class="w-full rounded-lg border border-sith-border bg-black/40 px-3 py-2 text-xs text-slate-100 outline-none placeholder:text-slate-500"
+              placeholder="Senha Provisória"
+              required
+            />
+            <div>
+              <label
+                class="block text-[11px] text-slate-300 mb-1"
+                for="new-user-role"
+                >Perfil</label
+              >
+              <select
+                id="new-user-role"
+                class="rounded-lg border border-sith-border bg-black/60 px-2 py-2 text-xs text-slate-200 outline-none"
+              >
+                <option value="user">Usuário</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <button
+              type="submit"
+              class="rounded-lg bg-gradient-to-r from-sith-red to-sith-red-dark px-3 py-2 text-[11px] font-medium shadow-sith-glow hover:shadow-[0_0_25px_rgba(255,23,68,0.9)] transition"
+            >
+              Adicionar Agente
+            </button>
+          </form>
+          <h3 class="text-sm font-medium text-slate-300 mb-2">
+            Lista de Agentes
+          </h3>
+          <div class="border border-sith-border/70 rounded-xl">
+            <table class="w-full text-[11px] text-left">
+              <thead class="bg-black/40 text-slate-400">
+                <tr>
+                  <th class="py-2 px-2 w-3/5">E-mail</th>
+                  <th class="py-2 px-2 w-1/5">Perfil</th>
+                  <th class="py-2 px-2 w-1/5 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody
+                id="users-table-body"
+                class="divide-y divide-sith-border/50 text-slate-200"
+              >
+                <tr>
+                  <td colspan="3" class="text-center py-2 text-slate-400">
+                    Carregando dados...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div
+      id="confirm-delete-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+    >
+      <div
+        class="bg-sith-panel rounded-xl p-6 w-96 max-w-full text-center relative"
+      >
+        <h3 class="text-sith-red-soft font-bold text-lg mb-4">
+          Confirmar Exclusão
+        </h3>
+        <p class="text-slate-300 mb-6" id="confirm-delete-text">
+          Deseja realmente excluir este usuário?
+        </p>
+        <div class="flex justify-end gap-3">
+          <button
+            id="cancel-delete-btn"
+            class="px-4 py-2 rounded bg-slate-600 text-slate-200 hover:bg-slate-700 transition"
+          >
+            Cancelar
+          </button>
+          <button
+            id="confirm-delete-btn"
+            class="px-4 py-2 rounded bg-sith-red/10 text-sith-red-dark hover:bg-sith-red/20 transition"
+          >
+            Excluir
+          </button>
+        </div>
+      </div>
+    </div>
+    <footer class="border-t border-sith-border/80 bg-black/80 mt-8">
+      <div
+        class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-[11px] text-slate-500 sm:flex-row"
+      >
+        <span>Império Sith — ANAKINX · Painel de Controle</span>
+      </div>
+    </footer>
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/admin.js"></script>
+  </body>
+</html>

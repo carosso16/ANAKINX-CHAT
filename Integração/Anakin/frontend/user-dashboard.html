@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANAKINX — Dashboard Usuário</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "Inter", "system-ui", "sans-serif"],
+            },
+            colors: {
+              "sith-bg": "#050509",
+              "sith-panel": "#0b0b12",
+              "sith-border": "#2c0f13",
+              "sith-red": "#ff1744",
+              "sith-red-soft": "#ff4569",
+              "sith-red-dark": "#b00020",
+              "c3po-gold": "#FFD700" /* Cor do C-3PO */,
+            },
+            boxShadow: {
+              "sith-glow": "0 0 25px rgba(255, 23, 68, 0.65)",
+            },
+            keyframes: {
+              "sith-pulse": {
+                "0%, 100%": { boxShadow: "0 0 0 rgba(255, 23, 68, 0)" },
+                "50%": { boxShadow: "0 0 25px rgba(255, 23, 68, 0.8)" },
+              },
+              "sith-fade-in": {
+                "0%": { opacity: 0, transform: "translateY(10px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+              },
+            },
+            animation: {
+              "sith-pulse": "sith-pulse 2.2s infinite",
+              "sith-fade-in": "sith-fade-in 0.45s ease-out",
+            },
+            backgroundImage: {
+              "sith-space":
+                "radial-gradient(circle at top, rgba(248,250,252,0.12), transparent 55%), radial-gradient(circle at bottom, rgba(248,250,252,0.08), transparent 55%)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body
+    data-page="user-dashboard"
+    class="min-h-screen bg-sith-bg bg-sith-space text-slate-50 font-sans"
+  >
+    <header
+      class="sticky top-0 z-30 border-b border-sith-border/80 bg-black/60 backdrop-blur-xl"
+    >
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:py-4"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sith-red to-sith-red-dark shadow-sith-glow animate-sith-pulse"
+            style="animation-duration: 4s"
+          >
+            <span
+              class="h-5 w-0.5 bg-slate-50 shadow-[0_0_12px_rgba(248,250,252,1)]"
+            ></span>
+          </div>
+          <h1 class="text-lg font-semibold tracking-wider uppercase">
+            ANAKINX
+          </h1>
+        </div>
+        <div class="flex items-center gap-4">
+          <span
+            id="user-email-display"
+            class="text-xs text-slate-400 hidden"
+          ></span>
+          <a
+            href="#"
+            id="logout-btn"
+            class="text-xs text-slate-400 hover:text-sith-red-soft transition"
+            >Sair</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <h1 class="text-2xl font-bold mb-6 text-slate-100">Seus Chamados</h1>
+
+      <section
+        class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6"
+      >
+        <button
+          id="new-ticket-btn"
+          class="w-full sm:w-auto rounded-lg bg-gradient-to-r from-sith-red to-sith-red-dark px-4 py-2 text-sm font-medium shadow-sith-glow hover:shadow-[0_0_35px_rgba(255,23,68,0.9)] transition"
+        >
+          Abrir Novo Chamado (Formulário)
+        </button>
+
+        <div class="flex items-center gap-2 text-sm text-slate-300">
+          <label for="status-filter" class="hidden sm:block text-xs"
+            >Filtrar:</label
+          >
+          <select
+            id="status-filter"
+            class="rounded-lg border border-sith-border bg-black/60 px-2 py-1 text-xs text-slate-200 outline-none"
+          >
+            <option value="">Status: Todos</option>
+            <option value="Aberto">Aberto</option>
+            <option value="Fechado">Fechado</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- MODAL DE NOVO TICKET (MANTIDO) -->
+      <div
+        id="new-ticket-modal"
+        class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-40 items-center justify-center p-4 animate-sith-fade-in"
+      >
+        <form
+          id="new-ticket-form"
+          class="w-full max-w-lg rounded-2xl border border-sith-border/80 bg-sith-panel p-6 shadow-2xl shadow-sith-red-dark/30 space-y-4"
+        >
+          <h2
+            class="text-xl font-semibold border-b border-sith-border/70 pb-3 text-sith-red-soft"
+          >
+            Detalhes do Novo Chamado
+          </h2>
+
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" for="ticket-title"
+              >Título (Resumo)</label
+            >
+            <input
+              id="ticket-title"
+              type="text"
+              class="w-full rounded-lg border border-sith-border bg-black/40 px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-500"
+              placeholder="Problema de acesso ao painel"
+              required
+            />
+          </div>
+
+          <div>
+            <label
+              class="block text-xs text-slate-300 mb-1"
+              for="ticket-description"
+              >Descrição Completa</label
+            >
+            <textarea
+              id="ticket-description"
+              class="min-h-[100px] w-full rounded-lg border border-sith-border bg-black/40 px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-500"
+              placeholder="Descreva o problema em detalhes, com passos para reproduzir, se possível."
+              required
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                class="block text-xs text-slate-300 mb-1"
+                for="ticket-category"
+                >Categoria</label
+              >
+              <select
+                id="ticket-category"
+                class="w-full rounded-lg border border-sith-border bg-black/60 px-3 py-2 text-sm text-slate-200 outline-none"
+                required
+              >
+                <option value="">Selecione uma categoria</option>
+                <option value="Hardware">Hardware</option>
+                <option value="Software">Software</option>
+                <option value="Redes">Redes</option>
+                <option value="Acesso">Acesso</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                class="block text-xs text-slate-300 mb-1"
+                for="ticket-priority"
+                >Prioridade Sugerida</label
+              >
+              <select
+                id="ticket-priority"
+                class="w-full rounded-lg border border-sith-border bg-black/60 px-3 py-2 text-sm text-slate-200 outline-none"
+                required
+              >
+                <option value="Baixa">Baixa</option>
+                <option value="Media" selected>Média</option>
+                <option value="Alta">Alta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              id="cancel-new-ticket"
+              class="rounded-lg border border-sith-border px-4 py-2 text-xs text-slate-300 hover:border-sith-red/70 hover:text-sith-red-soft transition"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="rounded-lg bg-gradient-to-r from-sith-red to-sith-red-dark px-4 py-2 text-xs font-medium shadow-sith-glow hover:shadow-[0_0_35px_rgba(255,23,68,0.9)] transition"
+            >
+              Criar Chamado
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <section
+        id="tickets-container"
+        class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+      >
+        <p
+          class="text-center text-slate-400 col-span-full"
+          id="loading-tickets"
+        >
+          Carregando seus chamados...
+        </p>
+      </section>
+    </main>
+
+    <!-- BOTÃO DO CHATBOT (C-3PO SVG DETALHADO) -->
+    <button
+      id="chatbot-ticket-btn"
+      class="fixed bottom-6 right-6 flex items-center justify-center rounded-full bg-slate-800/90 border border-sith-border/70 p-2 shadow-2xl shadow-c3po-gold/70 hover:bg-slate-700 transition-all transform hover:scale-105 animate-bounce"
+      style="animation-duration: 4s"
+    >
+      <!-- Ícone C-3PO Detalhado -->
+      <svg
+        class="w-10 h-10"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 48 48"
+      >
+        <path
+          fill="#f4b10b"
+          d="M16 39h16v6H16V39zM39 18C39 18 39 18.1 39 18c-.3-3.8-1.8-7.2-4.2-9.8-1.8-1.9-4.1-3.1-6.8-3.8-.8-.4-1.6-.8-2.3-1.4l-1.1-.9c-.4-.3-.9-.3-1.3 0l-1.1.9c-.7.6-1.5 1-2.3 1.4-2.6.6-4.9 1.9-6.7 3.8-2.5 2.5-3.9 5.9-4.2 9.7 0 0 0 0-.1 0 0 0-2 1.7-2 2 .1 2.6.4 4.8.8 7 .1.3 2.3 1 2.3 1 .2 1 .5 2 .8 3l1.1 2h24l1.1-2c.3-1 .5-2 .8-3 0 0 2.2-.7 2.3-1 .5-2.2.8-4.4.9-7C41 19.7 39 18 39 18z"
+        />
+        <path fill="#b57f08" d="M12,32h24v4H12V32z" />
+        <path
+          fill="#ffd600"
+          d="M24,42c-3.7,0-6.2-1.5-7.7-2.7c-0.8-0.7-1.4-1.6-1.7-2.6c-1.3-4.9-3.5-10.6-3.6-17 C10.8,12.5,15.3,6,24,6s13.2,6.5,13,13.7c-0.2,6.3-2.3,12.1-3.6,17c-0.3,1-0.8,2-1.7,2.6C30.2,40.5,27.7,42,24,42z"
+        />
+        <path
+          fill="#684903"
+          d="M26,36h-4c-0.6,0-1-0.4-1-1s0.4-1,1-1h4c0.6,0,1,0.4,1,1S26.6,36,26,36z"
+        />
+        <path fill="#ffc107" d="M27,32l-3-3l-3,3l-6-6l4-2h10l4,2L27,32z" />
+        <path
+          fill="#f4b10b"
+          d="M29,18c-2.8,0-4.3,2.3-5,3c-0.7-0.7-2.2-3-5-3s-5,2.2-5,5s2.2,5,5,5c2.9,0,5-3,5-3s2.1,3,5,3 c2.8,0,5-2.2,5-5S31.8,18,29,18z"
+        />
+        <path
+          fill="#ffea00"
+          d="M22 23c0 1.7-1.3 3-3 3s-3-1.3-3-3 1.3-3 3-3S22 21.3 22 23zM32 23c0 1.7-1.3 3-3 3s-3-1.3-3-3 1.3-3 3-3S32 21.3 32 23z"
+        />
+        <path
+          fill="#684903"
+          d="M30,23c0,0.6-0.4,1-1,1s-1-0.4-1-1s0.4-1,1-1S30,22.4,30,23z"
+        />
+        <path
+          fill="#ffd600"
+          d="M25,4c0,0.6-0.4,1-1,1s-1-0.4-1-1s0.4-1,1-1S25,3.4,25,4z"
+        />
+        <path
+          fill="#684903"
+          d="M20,23c0,0.6-0.4,1-1,1s-1-0.4-1-1s0.4-1,1-1S20,22.4,20,23z"
+        />
+        <path
+          fill="#dd9f05"
+          d="M12,38c-0.6,0-1-0.4-1-1v-6c0-0.6,0.4-1,1-1s1,0.4,1,1v6C13,37.6,12.6,38,12,38z"
+        />
+        <path
+          fill="#ffd600"
+          d="M33,46H15c-0.6,0-1-0.4-1-1s0.4-1,1-1h18c0.6,0,1,0.4,1,1S33.6,46,33,46z"
+        />
+        <path
+          fill="#dd9f05"
+          d="M36,38c-0.6,0-1-0.4-1-1v-6c0-0.6,0.4-1,1-1s1,0.4,1,1v6C37,37.6,36.6,38,36,38z"
+        />
+      </svg>
+      <span class="hidden sm:inline ml-2 text-sm font-medium text-c3po-gold"
+        >Chatbot C-3PO</span
+      >
+    </button>
+
+    <!-- MODAL DO CHATBOT -->
+    <div
+      id="chatbot-modal"
+      class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-40 items-center justify-center p-4 animate-sith-fade-in"
+    >
+      <div
+        class="w-full max-w-lg rounded-2xl border border-sith-border/80 bg-slate-900 p-6 shadow-2xl shadow-sith-red-dark/50 space-y-4"
+      >
+        <h2
+          class="text-xl font-semibold border-b border-sith-border/70 pb-3 text-c3po-gold flex justify-between items-center"
+        >
+          <span class="flex items-center gap-2">
+            <!-- Ícone C-3PO no Modal -->
+            <div
+              class="w-8 h-8 rounded-full bg-c3po-gold p-1 text-black flex items-center justify-center"
+            >
+              <svg
+                viewBox="0 0 48 48"
+                class="w-full h-full"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill="#f4b10b"
+                  d="M16 39h16v6H16V39zM39 18C39 18 39 18.1 39 18c-.3-3.8-1.8-7.2-4.2-9.8-1.8-1.9-4.1-3.1-6.8-3.8-.8-.4-1.6-.8-2.3-1.4l-1.1-.9c-.4-.3-.9-.3-1.3 0l-1.1.9c-.7.6-1.5 1-2.3 1.4-2.6.6-4.9 1.9-6.7 3.8-2.5 2.5-3.9 5.9-4.2 9.7 0 0 0 0-.1 0 0 0-2 1.7-2 2 .1 2.6.4 4.8.8 7 .1.3 2.3 1 2.3 1 .2 1 .5 2 .8 3l1.1 2h24l1.1-2c.3-1 .5-2 .8-3 0 0 2.2-.7 2.3-1 .5-2.2.8-4.4.9-7C41 19.7 39 18 39 18z"
+                />
+                <path fill="#b57f08" d="M12,32h24v4H12V32z" />
+                <path
+                  fill="#ffd600"
+                  d="M24,42c-3.7,0-6.2-1.5-7.7-2.7c-0.8-0.7-1.4-1.6-1.7-2.6c-1.3-4.9-3.5-10.6-3.6-17 C10.8,12.5,15.3,6,24,6s13.2,6.5,13,13.7c-0.2,6.3-2.3,12.1-3.6,17c-0.3,1-0.8,2-1.7,2.6C30.2,40.5,27.7,42,24,42z"
+                />
+                <path
+                  fill="#684903"
+                  d="M26,36h-4c-0.6,0-1-0.4-1-1s0.4-1,1-1h4c0.6,0,1,0.4,1,1S26.6,36,26,36z"
+                />
+                <path
+                  fill="#ffc107"
+                  d="M27,32l-3-3l-3,3l-6-6l4-2h10l4,2L27,32z"
+                />
+                <path
+                  fill="#f4b10b"
+                  d="M29,18c-2.8,0-4.3,2.3-5,3c-0.7-0.7-2.2-3-5-3s-5,2.2-5,5s2.2,5,5,5c2.9,0,5-3,5-3s2.1,3,5,3 c2.8,0,5-2.2,5-5S31.8,18,29,18z"
+                />
+                <path
+                  fill="#ffea00"
+                  d="M22 23c0 1.7-1.3 3-3 3s-3-1.3-3-3 1.3-3 3-3S22 21.3 22 23zM32 23c0 1.7-1.3 3-3 3s-3-1.3-3-3 1.3-3 3-3S32 21.3 32 23z"
+                />
+                <path
+                  fill="#684903"
+                  d="M30,23c0,0.6-0.4,1-1,1s-1-0.4-1-1s0.4-1,1-1S30,22.4,30,23z"
+                />
+                <path
+                  fill="#ffd600"
+                  d="M25,4c0,0.6-0.4,1-1,1s-1-0.4-1-1s0.4-1,1-1S25,3.4,25,4z"
+                />
+                <path
+                  fill="#684903"
+                  d="M20,23c0,0.6-0.4,1-1,1s-1-0.4-1-1s0.4-1,1-1S20,22.4,20,23z"
+                />
+                <path
+                  fill="#dd9f05"
+                  d="M12,38c-0.6,0-1-0.4-1-1v-6c0-0.6,0.4-1,1-1s1,0.4,1,1v6C13,37.6,12.6,38,12,38z"
+                />
+                <path
+                  fill="#ffd600"
+                  d="M33,46H15c-0.6,0-1-0.4-1-1s0.4-1,1-1h18c0.6,0,1,0.4,1,1S33.6,46,33,46z"
+                />
+                <path
+                  fill="#dd9f05"
+                  d="M36,38c-0.6,0-1-0.4-1-1v-6c0-0.6,0.4-1,1-1s1,0.4,1,1v6C37,37.6,36.6,38,36,38z"
+                />
+              </svg>
+            </div>
+            Chatbot C-3PO
+          </span>
+          <button
+            id="close-chatbot-btn"
+            class="text-slate-400 hover:text-sith-red transition"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </h2>
+
+        <!-- Área de Exibição da Resposta -->
+        <div
+          id="chatbot-output"
+          class="min-h-[100px] w-full rounded-lg border border-sith-border bg-black/40 p-4 text-sm text-slate-100 space-y-3"
+        >
+          <p class="text-c3po-gold font-medium">C-3PO:</p>
+          <p class="text-slate-300" id="chatbot-response-text">
+            Saudações, usuário. Qual é o seu problema? Descreva-o brevemente
+            abaixo.
+          </p>
+        </div>
+
+        <form id="chatbot-form" class="space-y-4">
+          <div>
+            <textarea
+              id="chatbot-input"
+              class="min-h-[60px] w-full rounded-lg border border-sith-border bg-black/40 px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-500"
+              placeholder="Minha impressora não funciona mais e preciso imprimir um documento urgente."
+              required
+            ></textarea>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button
+              type="submit"
+              id="send-chatbot-message"
+              class="rounded-lg bg-gradient-to-r from-sith-red to-sith-red-dark px-4 py-2 text-xs font-medium shadow-sith-glow hover:shadow-[0_0_35px_rgba(255,23,68,0.9)] transition"
+            >
+              Analisar Problema (Enviar)
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="border-t border-sith-border/80 bg-black/80 mt-8">
+      <div
+        class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-[11px] text-slate-500 sm:flex-row"
+      >
+        <span>Império Sith — ANAKINX · Helpdesk sob controle</span>
+      </div>
+    </footer>
+
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/user-dashboard.js"></script>
+  </body>
+</html>

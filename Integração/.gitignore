@@ -1,0 +1,17 @@
+
+/node_modules
+/dist
+/*.tsbuildinfo
+
+
+.env
+*.log
+
+npm-debug.log*
+.npm
+.eslintcache
+
+
+.vscode/
+.idea/
+.DS_Store

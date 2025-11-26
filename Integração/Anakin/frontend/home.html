@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANAKINX — O Helpdesk do Lado Sombrio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Configuração do Tailwind
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Poppins", "Inter", "system-ui", "sans-serif"],
+            },
+            colors: {
+              "sith-bg": "#050509",
+              "sith-panel": "#0b0b12",
+              "sith-border": "#2c0f13",
+              "sith-red": "#ff1744",
+              "sith-red-soft": "#ff4569",
+              "sith-red-dark": "#b00020",
+              "sith-blue": "#44b4ff",
+            },
+            boxShadow: {
+              "sith-glow": "0 0 25px rgba(255, 23, 68, 0.65)",
+            },
+            keyframes: {
+              "sith-pulse": {
+                "0%, 100%": { boxShadow: "0 0 0 rgba(255, 23, 68, 0)" },
+                "50%": { boxShadow: "0 0 25px rgba(255, 23, 68, 0.8)" },
+              },
+              "sith-fade-in": {
+                "0%": { opacity: 0, transform: "translateY(10px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+              },
+              "sith-float": {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              // Keyframes relacionados ao sabre de luz foram removidos
+            },
+            animation: {
+              "sith-pulse": "sith-pulse 2.2s infinite",
+              "sith-fade-in": "sith-fade-in 0.45s ease-out",
+              "sith-float": "sith-float 4s ease-in-out infinite",
+              // Animações relacionadas ao sabre de luz foram removidas
+            },
+            backgroundImage: {
+              "sith-space":
+                "radial-gradient(circle at top, rgba(248,250,252,0.12), transparent 55%), radial-gradient(circle at bottom, rgba(248,250,252,0.08), transparent 55%)",
+            },
+          },
+        },
+      };
+    </script>
+    <style></style>
+  </head>
+  <body
+    class="bg-sith-bg text-slate-50 font-sans min-h-screen relative overflow-x-hidden"
+  >
+    <div class="fixed inset-0 z-0 opacity-10">
+      <div
+        class="h-full w-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-sith-red-dark/10 via-sith-bg to-sith-bg animate-pulse"
+        style="animation-duration: 12s"
+      ></div>
+    </div>
+
+    <div class="relative z-10">
+      <header
+        class="sticky top-0 z-40 backdrop-blur-md bg-sith-bg/80 border-b border-sith-border/70"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            <div class="flex items-center">
+              <div
+                class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sith-red to-sith-red-dark shadow-sith-glow mr-3"
+              >
+                <span
+                  class="h-4 w-0.5 bg-slate-50 shadow-[0_0_8px_rgba(248,250,252,1)]"
+                ></span>
+              </div>
+              <span
+                class="text-xl font-bold tracking-wider uppercase text-slate-100"
+                >ANAKINX</span
+              >
+            </div>
+
+            <nav class="flex items-center space-x-4">
+              <a
+                href="#c3po-section"
+                class="text-sm font-medium text-slate-300 hover:text-sith-red transition hidden sm:inline-block"
+              >
+                IA C3PO
+              </a>
+              <a
+                href="#features-section"
+                class="text-sm font-medium text-slate-300 hover:text-sith-red transition hidden sm:inline-block"
+              >
+                Poder
+              </a>
+              <a
+                href="#updates-section"
+                class="text-sm font-medium text-slate-300 hover:text-sith-red transition hidden sm:inline-block"
+              >
+                Atualizações
+              </a>
+
+              <a
+                href="#testimonials-section"
+                class="text-sm font-medium text-slate-300 hover:text-sith-red transition hidden sm:inline-block"
+              >
+                Avaliações
+              </a>
+
+              <a
+                href="index.html"
+                class="px-3 py-1.5 text-sm font-medium text-slate-300 hover:text-sith-red border border-transparent hover:border-sith-red-dark rounded-xl transition duration-200"
+              >
+                Login
+              </a>
+              <a
+                href="register.html"
+                class="rounded-xl bg-gradient-to-r from-sith-red via-sith-red-soft to-sith-red-dark px-4 py-1.5 text-sm font-semibold tracking-wide shadow-lg shadow-sith-red-dark/40 transition transform hover:scale-[1.05] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-sith-red"
+              >
+                Registro
+              </a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section
+          class="py-20 md:py-32 text-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
+          <span
+            class="inline-flex items-center rounded-full bg-sith-red-dark/40 px-3 py-1 text-xs font-medium text-sith-red-soft mb-4 border border-sith-red-dark/70 uppercase tracking-widest animate-sith-fade-in"
+            style="animation-delay: 0.1s"
+          >
+            O PODER DO LADO SOMBRIO
+          </span>
+          <h1
+            class="text-5xl md:text-7xl font-extrabold leading-tight tracking-tighter text-slate-50 mb-6 animate-sith-fade-in"
+            style="animation-delay: 0.2s"
+          >
+            <span class="inline-block px-1">
+              Suporte Descomplicado.<br class="hidden md:inline" />
+            </span>
+            <span class="text-sith-red-soft block">Eficiência Galáctica.</span>
+          </h1>
+          <p
+            class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10 animate-sith-fade-in"
+            style="animation-delay: 0.3s"
+          >
+            AnakinX é o helpdesk forjado para a velocidade e o poder. Cumpra
+            todas as suas missões de suporte com a precisão de um Lorde Sith.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 animate-sith-fade-in"
+            style="animation-delay: 0.4s"
+          >
+            <a
+              href="register.html"
+              class="rounded-xl bg-sith-red px-8 py-3 text-lg font-semibold tracking-wide shadow-sith-glow shadow-sith-red/50 transition transform hover:scale-[1.05] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-sith-red-dark"
+            >
+              Junte-se à Ordem (Registro)
+            </a>
+            <a
+              href="#c3po-section"
+              class="rounded-xl px-8 py-3 text-lg font-semibold tracking-wide border border-sith-border bg-sith-panel/50 text-slate-300 hover:bg-sith-panel/80 transition transform hover:scale-[1.02] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-sith-red-soft"
+            >
+              Descubra C3PO
+            </a>
+          </div>
+        </section>
+
+        <section
+          id="c3po-section"
+          class="py-20 md:py-28 bg-sith-panel/30 border-y border-sith-border/70"
+        >
+          <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-start"
+          >
+            <div>
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-sith-red-soft mb-2"
+              >
+                INTELIGÊNCIA ARTIFICIAL CONVERSACIONAL
+              </span>
+              <h2
+                class="text-4xl md:text-5xl font-extrabold text-slate-50 mb-4"
+              >
+                <span class="text-sith-red">C3PO:</span> O Protocolo de Suporte
+                Completo
+              </h2>
+              <p class="text-lg text-slate-300 mb-6">
+                Inspirado no mais fluente andróide de protocolo, C3PO é a nossa
+                IA integrada que atende aos clientes instantaneamente,
+                classifica chamados e automatiza tarefas repetitivas. Ele
+                garante que nenhum erro de comunicação seja cometido.
+              </p>
+              <ul class="space-y-3 text-slate-300">
+                <li class="flex items-start gap-3">
+                  <svg
+                    class="h-5 w-5 mt-1 text-sith-red flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span
+                    >*Auto-classificação:* Direciona tickets para o agente certo
+                    na velocidade da luz.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg
+                    class="h-5 w-5 mt-1 text-sith-red flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span
+                    >*Respostas Imediatas:* Resolve 80% das dúvidas comuns sem
+                    intervenção humana.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg
+                    class="h-5 w-5 mt-1 text-sith-red flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span
+                    >*Disponibilidade 24/7:* Um andróide que nunca dorme nem
+                    falha.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div
+                class="mt-12 md:mt-0 p-8 rounded-3xl bg-sith-panel/80 border border-sith-border shadow-2xl shadow-sith-red-dark/30 w-full max-w-full animate-sith-float"
+              >
+                <img
+                  src="https://wallpaperaccess.com/full/2013805.jpg"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e0707/ff4569?text=Imagem+Sith+Indisponível';"
+                  alt="Imagem de fundo Sith-Themed"
+                  class="w-full h-auto rounded-lg object-cover shadow-lg shadow-yellow-500/20"
+                />
+                <div class="mt-6 text-center">
+                  <p class="text-xl font-semibold text-slate-100">
+                    C3PO Protocol Droid
+                  </p>
+                  <p class="text-sm text-slate-400">
+                    Pronto para servir seus milhões de modos de comunicação.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features-section" class="py-20 md:py-28">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-sith-red-soft mb-2"
+              >
+                FORJADO PARA A CONQUISTA
+              </span>
+              <h2 class="text-4xl md:text-5xl font-extrabold text-slate-50">
+                O Suporte que <span class="text-sith-red">Domina</span> o
+                Mercado.
+              </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+              <div
+                class="rounded-2xl p-6 bg-sith-panel border border-sith-border/70 shadow-2xl transition duration-300 hover:shadow-sith-glow hover:border-sith-red-soft"
+              >
+                <div
+                  class="flex items-center justify-center h-12 w-12 rounded-full bg-sith-red-dark/50 text-sith-red-soft mb-4"
+                >
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 10V3L4 14h7v7l9-11h-7z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-slate-50 mb-3">
+                  Velocidade da Luz
+                </h3>
+                <p class="text-slate-400">
+                  Resolução de tickets ultrarrápida. Minimize o tempo de espera
+                  e maximize a satisfação do seu Império.
+                </p>
+              </div>
+
+              <div
+                class="rounded-2xl p-6 bg-sith-panel border border-sith-border/70 shadow-2xl transition duration-300 hover:shadow-sith-glow hover:border-sith-red-soft"
+              >
+                <div
+                  class="flex items-center justify-center h-12 w-12 rounded-full bg-sith-red-dark/50 text-sith-red-soft mb-4"
+                >
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.477 3-9s-1.343-9-3-9m0 18v-1M4.77 17.513A1.002 1.002 0 013 17.001v-1m16.23-1.001L21 15v-1"
+                    />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-slate-50 mb-3">
+                  Controle Galáctico
+                </h3>
+                <p class="text-slate-400">
+                  Visualize e gerencie todos os canais de comunicação em um
+                  único painel de comando Sith.
+                </p>
+              </div>
+
+              <div
+                class="rounded-2xl p-6 bg-sith-panel border border-sith-border/70 shadow-2xl transition duration-300 hover:shadow-sith-glow hover:border-sith-red-soft"
+              >
+                <div
+                  class="flex items-center justify-center h-12 w-12 rounded-full bg-sith-red-dark/50 text-sith-red-soft mb-4"
+                >
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M21 10c0 7-9 11-9 11s-9-4-9-11a9 9 0 0118 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 12h8"
+                    />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-slate-50 mb-3">
+                  Poder Ilimitado
+                </h3>
+                <p class="text-slate-400">
+                  Escalabilidade para suportar o crescimento do seu Império, de
+                  pequenos postos avançados a Estrelas da Morte.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="updates-section"
+          class="py-20 md:py-28 bg-sith-panel/30 border-y border-sith-border/70"
+        >
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-sith-red-soft mb-2"
+              >
+                A EVOLUÇÃO DO NOSSO IMPÉRIO
+              </span>
+              <h2 class="text-4xl md:text-5xl font-extrabold text-slate-50">
+                O Salto <span class="text-sith-red">Quântico</span> do AnakinX
+              </h2>
+              <p class="text-lg text-slate-300 mt-4 max-w-4xl mx-auto">
+                De um projeto simples em Rust a uma plataforma de suporte
+                moderna e impulsionada por IA, veja a transformação do AnakinX.
+              </p>
+              <p class="text-sm text-slate-400 mt-4">
+                Desenvolvido por:
+                <strong class="text-sith-red-soft"
+                  >Gabriel Cardoso, Sabrina Novais e Luan Aniello</strong
+                >
+                .
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div
+                class="p-8 rounded-2xl bg-sith-bg border border-sith-border/70 shadow-2xl shadow-sith-red-dark/20 relative"
+              >
+                <span
+                  class="absolute -top-3 left-4 rounded-full bg-slate-600 px-3 py-1 text-xs font-bold text-slate-100 uppercase tracking-wider"
+                >
+                  Versão Anterior
+                </span>
+                <h3 class="text-2xl font-bold text-slate-300 mt-4 mb-4">
+                  <span class="text-sith-red">Rust</span> - Helpdesk Simples
+                </h3>
+
+                <p class="text-slate-400 mb-6">
+                  O AnakinX começou como uma prova de conceito focada em
+                  performance bruta e segurança, utilizando a linguagem Rust.
+                  Embora robusto, carecia de modernidade e recursos de
+                  gerenciamento.
+                </p>
+
+                <ul class="space-y-3 text-slate-400">
+                  <li class="flex items-center gap-3">
+                    <svg
+                      class="h-5 w-5 text-yellow-500 flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        d="M10 2a8 8 0 100 16 8 8 0 000-16zM8 9a1 1 0 112 0v2a1 1 0 11-2 0V9zM10 13a1 1 0 100 2 1 1 0 000-2z"
+                      />
+                    </svg>
+                    <span
+                      ><strong class="text-slate-200">Base Tecnológica:</strong>
+                      Apenas Rust.</span
+                    >
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <svg
+                      class="h-5 w-5 text-yellow-500 flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        d="M10 2a8 8 0 100 16 8 8 0 000-16zM8 9a1 1 0 112 0v2a1 1 0 11-2 0V9zM10 13a1 1 0 100 2 1 1 0 000-2z"
+                      />
+                    </svg>
+                    <span
+                      ><strong class="text-slate-200">Funcionalidades:</strong>
+                      Funcionalidade simples de registro de tickets.</span
+                    >
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <svg
+                      class="h-5 w-5 text-yellow-500 flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        d="M10 2a8 8 0 100 16 8 8 0 000-16zM8 9a1 1 0 112 0v2a1 1 0 11-2 0V9zM10 13a1 1 0 100 2 1 1 0 000-2z"
+                      />
+                    </svg>
+                    <span
+                      ><strong class="text-slate-200">Estilo:</strong> Interface
+                      simples e sem customização (pouco amigável).</span
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <div
+                class="p-8 rounded-2xl bg-sith-panel border border-sith-red-dark shadow-sith-glow/30 relative"
+              >
+                <span
+                  class="absolute -top-3 left-4 rounded-full bg-sith-red px-3 py-1 text-xs font-bold text-slate-900 uppercase tracking-wider"
+                >
+                  Versão Atual (2.0)
+                </span>
+                <h3 class="text-2xl font-bold text-sith-red-soft mt-4 mb-4">
+                  <span class="text-slate-50">TypeScript & Tailwind</span> -
+                  Plataforma Completa
+                </h3>
+
+                <p class="text-slate-300 mb-6">
+                  O novo AnakinX foi reescrito para oferecer uma experiência de
+                  usuário e de agente superior, combinando a robustez do Rust
+                  com tecnologias web modernas e recursos de IA avançados.
+                </p>
+
+                <ul class="space-y-3 text-slate-300">
+                  <li class="flex items-start gap-3">
+                    <svg
+                      class="h-5 w-5 mt-1 text-sith-red flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span
+                      ><strong class="text-slate-50">Tecnologia:</strong>
+                      TypeScript, MySQL, CSS Tailwind e JavaScript.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <svg
+                      class="h-5 w-5 mt-1 text-sith-red flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span
+                      ><strong class="text-slate-50"
+                        >IA Integrada (C3PO):</strong
+                      >
+                      Geração de respostas, classificação e automação
+                      avançada.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <svg
+                      class="h-5 w-5 mt-1 text-sith-red flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span
+                      ><strong class="text-slate-50"
+                        >Gerenciamento de Agentes:</strong
+                      >
+                      Ferramentas completas para gestão de equipes e
+                      permissões.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <svg
+                      class="h-5 w-5 mt-1 text-sith-red flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span
+                      ><strong class="text-slate-50"
+                        >Histórico & Estilo:</strong
+                      >
+                      Histórico de chamados completo e estética
+                      aprimorada.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="py-20 md:py-28 bg-sith-panel/50 border-t border-sith-border/70"
+        >
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+              <span
+                id="testimonials-section"
+                class="text-xs font-bold uppercase tracking-widest text-sith-red-soft mb-2"
+              >
+                AS VOZES DO IMPÉRIO
+              </span>
+              <h2 class="text-4xl md:text-5xl font-extrabold text-slate-50">
+                O que nossos <span class="text-sith-red">Aliados</span> Dizem
+              </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+              <div
+                class="p-6 rounded-2xl bg-sith-bg border border-sith-border/70 shadow-xl"
+              >
+                <blockquote class="text-slate-300 italic mb-4">
+                  "Eu encontrei a falta de fé perturbadora... até que eu vi o
+                  AnakinX em ação. A eficiência é a força motriz, e este
+                  helpdesk tem poder ilimitado."
+                </blockquote>
+                <div class="flex items-center">
+                  <img
+                    class="h-10 w-10 rounded-full object-cover mr-4 ring-2 ring-sith-red-soft/50"
+                    src="https://placehold.co/100x100/1e0707/ff4569?text=DV"
+                    alt="Foto de Perfil - Darth Vader"
+                  />
+                  <div>
+                    <p class="font-semibold text-slate-50">Darth Vader</p>
+                    <p class="text-sm text-sith-red-soft">
+                      CEO, Estrela da Morte
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="p-6 rounded-2xl bg-sith-bg border border-sith-border/70 shadow-xl"
+              >
+                <blockquote class="text-slate-300 italic mb-4">
+                  "Nossos chamados costumavam errar o alvo. Agora, com a
+                  auto-classificação do C3PO, atingimos 100% de precisão.
+                  Finalmente um sistema que não falha!"
+                </blockquote>
+                <div class="flex items-center">
+                  <img
+                    class="h-10 w-10 rounded-full object-cover mr-4 ring-2 ring-sith-red-soft/50"
+                    src="https://placehold.co/100x100/1e0707/ff4569?text=ST"
+                    alt="Foto de Perfil - Stormtrooper"
+                  />
+                  <div>
+                    <p class="font-semibold text-slate-50">Comandante TK-421</p>
+                    <p class="text-sm text-sith-red-soft">
+                      Chefe de Suporte, Tropa de Assalto
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="p-6 rounded-2xl bg-sith-bg border border-sith-border/70 shadow-xl"
+              >
+                <blockquote class="text-slate-300 italic mb-4">
+                  "A centralização do painel é excelente. Podemos visualizar
+                  todo o nosso poder em uma única tela. A velocidade de resposta
+                  da equipe aumentou em 400%."
+                </blockquote>
+                <div class="flex items-center">
+                  <img
+                    class="h-10 w-10 rounded-full object-cover mr-4 ring-2 ring-sith-red-soft/50"
+                    src="https://placehold.co/100x100/1e0707/ff4569?text=GT"
+                    alt="Foto de Perfil - Grande Moff Tarkin"
+                  />
+                  <div>
+                    <p class="font-semibold text-slate-50">
+                      Grande Moff Tarkin
+                    </p>
+                    <p class="text-sm text-sith-red-soft">
+                      Estrategista Chefe, Conselho Imperial
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center mt-12">
+              <a
+                href="register.html"
+                class="rounded-xl bg-gradient-to-r from-sith-red via-sith-red-soft to-sith-red-dark px-10 py-3.5 text-lg font-bold tracking-wide shadow-sith-glow shadow-sith-red/50 transition transform hover:scale-[1.05] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-sith-red-dark"
+              >
+                Junte-se à Ordem (Registro)
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer
+        class="py-10 border-t border-sith-border/70 text-slate-500 bg-sith-bg"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+          <p class="mb-2">
+            Desenvolvido por:
+            <strong class="text-sith-red-soft"
+              >Gabriel Cardoso, Sabrina Novais, Luan Aniello, Rodrigo Pereira e
+              Caio Francelino</strong
+            >
+          </p>
+          <p class="mb-4">
+            Império Sith —
+            <span
+              class="tracking-[0.3em] uppercase text-sith-red-soft font-semibold"
+              >ANAKINX</span
+            >
+          </p>
+          <div class="space-x-4">
+            <a href="#" class="hover:text-sith-red transition"
+              >Termos de Serviço</a
+            >
+            <span class="text-sith-border">|</span>
+            <a href="#" class="hover:text-sith-red transition"
+              >Política de Privacidade</a
+            >
+            <span class="text-sith-border">|</span>
+            <a href="index.html" class="hover:text-sith-red transition"
+              >Login</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
